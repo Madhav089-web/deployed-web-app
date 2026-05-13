@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8 text-center mb-5">
+        <h1 class="display-4 fw-bold gradient-text">Bayesian AR(1) Modeling</h1>
+        <p class="lead text-secondary">A sophisticated platform for time series analysis using conjugate priors. Upload your dataset or generate synthetic data to begin.</p>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="glass-card h-100">
+            <h3 class="mb-4 accent-text">Generate Synthetic Data</h3>
+            <form action="/generate" method="post">
+                <div class="mb-3">
+                    <label class="form-label text-secondary small">AR(1) Coefficient (φ)</label>
+                    <input type="number" step="0.01" name="phi" class="form-control bg-dark border-secondary text-white" value="0.7" min="-0.99" max="0.99">
+                    <div class="form-text small opacity-50">Stable range: (-1, 1)</div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label text-secondary small">Noise Variance (σ)</label>
+                    <input type="number" step="0.1" name="sigma" class="form-control bg-dark border-secondary text-white" value="1.0" min="0.1">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label text-secondary small">Number of Points (n)</label>
+                    <input type="number" name="n_points" class="form-control bg-dark border-secondary text-white" value="100" min="10" max="1000">
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Generate & Analyze</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="glass-card h-100">
+            <h3 class="mb-4 accent-text">Upload Custom Data</h3>
+            <p class="text-secondary small mb-4">Upload a CSV file containing your time series. The file should have at least one numeric column (e.g., 'value').</p>
+            
+            <form action="/upload" method="post" enctype="multipart/form-data">
+                <div class="mb-4">
+                    <label class="form-label text-secondary small">Choose CSV File</label>
+                    <input class="form-control bg-dark border-secondary text-white" type="file" name="file" accept=".csv">
+                </div>
+                <div class="mt-auto">
+                    <button type="submit" class="btn btn-secondary w-100">Upload CSV</button>
+                </div>
+            </form>
+
+            <div class="mt-4 pt-4 border-top border-secondary opacity-50">
+                <p class="small mb-1">Requirements:</p>
+                <ul class="small">
+                    <li>CSV format only</li>
+                    <li>Numeric sequence in 'value' column</li>
+                    <li>At least 10 observations</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="glass-card text-center p-4">
+            <p class="mb-0 text-secondary italic">"Bayesian inference allows us to update our beliefs as new data arrives, providing a rigorous framework for uncertainty quantification in time series forecasting."</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

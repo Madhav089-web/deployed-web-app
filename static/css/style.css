@@ -1,0 +1,36 @@
+.italic {
+    font-style: italic;
+}
+
+input[type="number"]:focus, input[type="file"]:focus {
+    background-color: #1e293b !important;
+    border-color: var(--accent-primary) !important;
+    color: white !important;
+    box-shadow: 0 0 0 0.25rem rgba(56, 189, 248, 0.25) !important;
+}
+
+.alert {
+    backdrop-filter: blur(5px);
+    border-radius: 12px;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-color);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #475569;
+}
+
+.text-accent {
+    color: var(--accent-primary);
+}
